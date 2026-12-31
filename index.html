@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venket Raj S | Bytes 2 Boards</title>
+<meta name="description" content="Links from Venket Raj S: repos, talks and builds across AI agents, data pipelines and embedded boards.">
+<meta property="og:title" content="Venket Raj S | Bytes 2 Boards">
+<meta property="og:description" content="Repos, talks and builds across AI agents, data pipelines and embedded boards.">
+<meta property="og:image" content="https://venketraj.github.io/bytes2boards-2026-builds/photo.jpg">
+<link rel="icon" href="photo.jpg">
+<style>
+@font-face{font-family:Caveat;src:url(fonts/caveat-latin-700-normal.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:Caveat;src:url(fonts/caveat-latin-400-normal.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:Marker;src:url(fonts/permanent-marker-latin-400-normal.woff2);font-display:swap}
+*{box-sizing:border-box;margin:0}
+html{color-scheme:light;background:#fbf7ec}
+body{min-height:100vh;color:#1f2a44;font-family:Caveat,cursive;font-size:24px;line-height:1.15;background:linear-gradient(90deg,transparent 14px,#f0b4b4 14px 16px,transparent 16px),repeating-linear-gradient(transparent 0 33px,#dfe7f1 33px 34px),#fbf7ec}
+main{max-width:480px;margin:0 auto;padding:36px 24px 40px 36px}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid #1d4ed8;outline-offset:4px}
+header{display:flex;gap:20px;align-items:center}
+.photo{flex:none;width:128px;background:#fff;padding:7px 7px 20px;transform:rotate(-3deg);box-shadow:0 5px 14px rgba(30,30,50,.22);position:relative}
+.photo img{display:block;width:100%}
+.photo:before,.note:before{content:"";position:absolute;top:-12px;left:50%;width:76px;height:23px;margin-left:-38px;background:rgba(246,222,140,.85);transform:rotate(4deg)}
+h1{font:400 33px/1.05 Marker,Caveat,cursive;margin-bottom:8px}
+header p{color:#4a546d}
+.note{display:block;position:relative;margin:40px 0 24px;padding:26px 22px 20px;background:#fff8c9;transform:rotate(-1deg);box-shadow:0 5px 14px rgba(30,30,50,.2)}
+.note h2{font-size:36px;line-height:1;margin-bottom:6px}
+.note b{display:inline-block;margin-top:14px;padding:10px 20px 12px;background:#b92522;color:#fff;font-size:26px;border-radius:6px 9px 5px 10px}
+li{list-style:none}ul{padding:0}
+li a{display:flex;align-items:center;gap:12px;min-height:68px;padding:8px 4px;border-bottom:2px solid #1f2a44}
+li strong{display:block;font-size:30px;line-height:1}
+li small{font-size:22px;color:#4a546d}
+li i{margin-left:auto;font:700 30px/1 Caveat;color:#b92522;transition:transform .15s}
+li a:hover i,li a:active i{transform:translateX(5px)}
+#next{margin-top:28px;font-weight:700;font-size:26px;color:#12692f}
+@media(prefers-reduced-motion:reduce){li i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="photo"><img src="photo.jpg" alt="Venket Raj S speaking into a microphone" width="114" height="114"></div><div><h1 id="name">Venket Raj S</h1><p id="bio"></p></div></header>
+<div id="content"><a class="note" href="https://github.com/venketraj"><h2>My GitHub</h2><b>Open GitHub</b></a></div>
+<p id="next"></p>
+</main>
+<script src="links.js"></script>
+<script>
+if (typeof PAGE !== "undefined") {
+  const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+  const link = (url, cls) => { const a = el("a", "", cls); a.href = url; return a; };
+  const { name, bio, featured: f, links, next } = PAGE;
+  document.getElementById("name").textContent = name;
+  document.getElementById("bio").textContent = bio;
+  document.getElementById("next").textContent = next;
+  const box = document.getElementById("content");
+  box.replaceChildren();
+  if (f) { const n = link(f.url, "note"); n.append(el("h2", f.title), el("p", f.text), el("b", f.button)); box.append(n); }
+  const ul = el("ul");
+  links.forEach(l => {
+    const li = el("li"), a = link(l.url), t = el("span");
+    t.append(el("strong", l.title), el("small", l.text));
+    const arrow = el("i", "\u2192"); arrow.setAttribute("aria-hidden", "true");
+    a.append(t, arrow); li.append(a); ul.append(li);
+  });
+  box.append(ul);
+}
+</script>
+</body>
+</html>
